@@ -115,6 +115,10 @@
 
 [OUTCOMES]
 
+-   2026-11-30: Homepage testimonials continuously scroll right to left at a 72-second loop, use a wider 6xl viewport, and fade at the horizontal edges. The carousel has no play/pause control and shows a static grid for reduced-motion preferences. Prettier, TypeScript, and diff checks pass. Browser visual verification was not run.
+
+-   2026-11-30: Added Lucy White's Long Covid testimonial to the shared testimonial data with the full quote as the homepage excerpt. The homepage and `/success-stories` both use this data. `npm test` reports 38 passing and 3 failing checks in CTA layout and blog voice contracts.
+
 -   2026-10-08: Updated all five public session-price mentions from €70 to €75 and the existing SEO contract expectation. All nine SEO contract tests pass.
 
 -   2026-10-05: `/success-stories` uses two testimonial columns and a wider container at `lg`, with one column below 1024px. Targeted page lint and diff checks pass. Four of five focused testimonial/analytics tests pass; the content test fails on existing condition-label differences. Browser verification was not run.

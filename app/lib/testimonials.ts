@@ -56,4 +56,11 @@ Marsha is very thorough but compassionate, and her kindness and patience will ne
         condition: "Chronic arm pain",
         text: `I suffered with severe chronic arm pain for years. I tried everything to no avail. Marsha helped me understand that this pain was coming from my brain and after only a few sessions and some daily homework my pain is completely gone. I highly recommend marsha and she has a great energy and humour too which helped me to relax and feel at ease.`,
     },
+    {
+        id: "lucy-white",
+        name: "Lucy White",
+        condition: "Long Covid",
+        text: `For 5 years severe long Covid left me unable to work or socialise and mostly housebound. After 2 months of mind body coaching, I am now on the road to recovery, going for walks, out to restaurants, cafes & family events. I feel like myself again. I’m getting my life back.`,
+        homepageExcerptParagraphIndex: 0,
+    },
 ]

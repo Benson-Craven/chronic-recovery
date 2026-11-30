@@ -53,10 +53,11 @@ export default function InfoIntroSection() {
                         <Heading className="mb-6">Marsha Canny</Heading>
 
                         <Text className="mb-8">
-                            I am a chronic pain therapist based in Rochestown,
-                            Cork, Ireland. I use a multi-disciplinary approach
-                            to support chronic pain recovery, not just pain
-                            management. I specialise in helping people with{" "}
+                            I am a neuroplastic symptoms recovery coach based in
+                            Rochestown, Cork, Ireland. I use a
+                            multi-disciplinary approach to support chronic pain
+                            recovery, not just pain management. I specialise in
+                            helping people with{" "}
                             <Link
                                 href="/#illness"
                                 className="text-[#1E3A20] underline underline-offset-2"

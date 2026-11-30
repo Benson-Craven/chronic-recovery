@@ -1,5 +1,4 @@
-import { testimonials } from "@/app/lib/testimonials"
-import Testimonial from "../Testimonial"
+import TestimonialsCarousel from "./TestimonialsCarousel"
 import { HomepageSuccessStoriesLink } from "../SuccessStoriesActions"
 import { Section, Container } from "../ui/Layout"
 import { Heading, Text } from "../ui/Typography"
@@ -20,22 +19,7 @@ export default function TestimonialsSection({
                 >
                     A few words from people I&apos;ve worked with.
                 </Text>
-                <div className="mt-10 grid auto-rows-fr grid-cols-1 gap-6 lg:grid-cols-3">
-                    {testimonials
-                        .filter(
-                            (testimonial) =>
-                                testimonial.homepageExcerptParagraphIndex !==
-                                undefined,
-                        )
-                        .map((testimonial) => (
-                            <Testimonial
-                                key={testimonial.id}
-                                testimonial={testimonial}
-                                variant={variant}
-                                excerpt
-                            />
-                        ))}
-                </div>
+                <TestimonialsCarousel variant={variant} />
                 <div className="mt-10">
                     <HomepageSuccessStoriesLink />
                 </div>
