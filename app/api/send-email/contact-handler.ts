@@ -1,6 +1,7 @@
 type ContactFormSource = "contact_modal" | "contact_page"
 type ApiError =
     | "INVALID_SUBMISSION"
+    | "COACHING_AGREEMENT_REQUIRED"
     | "VERIFICATION_FAILED"
     | "VERIFICATION_UNAVAILABLE"
     | "DELIVERY_FAILED"
@@ -20,6 +21,7 @@ type ContactSubmission = {
     email: string
     phone: string
     message: string
+    coachingAgreement: true
     turnstileToken: string
     source: ContactFormSource
 }
@@ -73,6 +75,7 @@ function parseContactFields(
         typeof body.email !== "string" ||
         typeof body.phone !== "string" ||
         typeof body.message !== "string" ||
+        body.coachingAgreement !== true ||
         typeof body.website !== "string" ||
         (body.source !== "contact_modal" && body.source !== "contact_page")
     ) {
@@ -103,6 +106,7 @@ function parseContactFields(
         email,
         phone,
         message,
+        coachingAgreement: true,
         source: body.source,
     }
 }
@@ -270,6 +274,10 @@ async function deliverEmail(
                             </a>
                         </p>
 
+                        <p style="margin: 0 0 24px;">
+                            <strong>Coaching Agreement:</strong> Confirmed
+                        </p>
+
                         <div style="
                             padding: 20px;
                             border: 1px solid rgba(30, 58, 32, 0.15);
@@ -293,6 +301,7 @@ async function deliverEmail(
                 Name: ${submission.name}
                 Email: ${submission.email}
                 Phone: ${submission.phone}
+                Coaching Agreement: Confirmed
 
                 Message:
                 ${submission.message}
@@ -359,6 +368,16 @@ export function createContactHandler({
         if (!isRecord(body)) {
             logRejection("INVALID_SUBMISSION", "unknown")
             return errorResponse("INVALID_SUBMISSION", 400)
+        }
+
+        if (body.coachingAgreement !== true) {
+            const source =
+                body.source === "contact_modal" ||
+                body.source === "contact_page"
+                    ? body.source
+                    : "unknown"
+            logRejection("COACHING_AGREEMENT_REQUIRED", source)
+            return errorResponse("COACHING_AGREEMENT_REQUIRED", 400)
         }
 
         const fields = parseContactFields(body)

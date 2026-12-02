@@ -10,6 +10,7 @@ import {
 
 export type ContactFormError =
     | "invalid"
+    | "agreement"
     | "verification"
     | "unavailable"
     | "delivery"
@@ -33,6 +34,7 @@ function readApiResult(value: unknown): ContactApiResult {
 
 function mapApiError(error?: string): ContactFormError {
     if (error === "INVALID_SUBMISSION") return "invalid"
+    if (error === "COACHING_AGREEMENT_REQUIRED") return "agreement"
     if (error === "VERIFICATION_FAILED") return "verification"
     if (error === "VERIFICATION_UNAVAILABLE") return "unavailable"
     return "delivery"
@@ -81,6 +83,8 @@ export function useContactForm(source: TurnstileAction, onSuccess: () => void) {
                     email: String(formData.get("email") ?? ""),
                     phone: String(formData.get("phone") ?? ""),
                     message: String(formData.get("message") ?? ""),
+                    coachingAgreement:
+                        formData.get("coachingAgreement") === "on",
                     website: String(formData.get("website") ?? ""),
                     turnstileToken,
                     source,

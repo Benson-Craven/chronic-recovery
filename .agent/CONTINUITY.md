@@ -115,6 +115,8 @@
 
 [OUTCOMES]
 
+-   2026-12-02: Added `/coaching-agreement`, required confirmation on both contact forms with server-side rejection, and coach email confirmation in HTML and text. The focused email-handler tests (18), TypeScript, lint, production build, targeted Prettier, and diff checks pass. The full suite reports 39 passing and 3 existing failures in CTA layout and blog voice contracts. No browser, live email, or deployment verification was performed.
+
 -   2026-11-30: Homepage testimonials continuously scroll right to left at a 72-second loop, use a wider 6xl viewport, and fade at the horizontal edges. The carousel has no play/pause control and shows a static grid for reduced-motion preferences. Prettier, TypeScript, and diff checks pass. Browser visual verification was not run.
 
 -   2026-11-30: Added Lucy White's Long Covid testimonial to the shared testimonial data with the full quote as the homepage excerpt. The homepage and `/success-stories` both use this data. `npm test` reports 38 passing and 3 failing checks in CTA layout and blog voice contracts.

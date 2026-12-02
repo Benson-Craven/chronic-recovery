@@ -115,6 +115,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             changeFrequency: "yearly",
             priority: 0.2,
         },
+        {
+            url: `${baseUrl}/coaching-agreement`,
+            lastModified: new Date("2026-12-02"),
+            changeFrequency: "yearly",
+            priority: 0.3,
+        },
     ]
 
     const postRoutes: MetadataRoute.Sitemap = getSortedPostsData().map(

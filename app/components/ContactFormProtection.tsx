@@ -6,6 +6,8 @@ import TrackedPhoneLink from "./TrackedPhoneLink"
 const ERROR_MESSAGES: Record<ContactFormError, string> = {
     invalid:
         "Please check that every field meets the requirements, then try again. You can also ",
+    agreement:
+        "Please read and confirm the Coaching Agreement before sending. You can also ",
     verification:
         "Security verification failed or expired. Wait for it to refresh, then try again. If it still does not work, ",
     unavailable:

@@ -297,6 +297,54 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                                                 </p>
                                             </div>
 
+                                            <div className="rounded-lg border border-[rgba(30,58,32,0.15)] bg-white/40 p-4">
+                                                <div className="flex items-start gap-3">
+                                                    <input
+                                                        type="checkbox"
+                                                        id="modal-coaching-agreement"
+                                                        name="coachingAgreement"
+                                                        required
+                                                        aria-invalid={
+                                                            formError ===
+                                                            "agreement"
+                                                        }
+                                                        aria-describedby={
+                                                            formError ===
+                                                            "agreement"
+                                                                ? "modal-contact-form-error"
+                                                                : undefined
+                                                        }
+                                                        className="mt-1 h-4 w-4 shrink-0 accent-[#1E3A20]"
+                                                    />
+                                                    <div className="min-w-0">
+                                                        <label
+                                                            htmlFor="modal-coaching-agreement"
+                                                            className="font-satoshi text-sm font-light leading-relaxed text-light-body"
+                                                        >
+                                                            By checking this
+                                                            box, I confirm I
+                                                            have read,
+                                                            understood, and
+                                                            agree to the terms
+                                                            of the Coaching
+                                                            Agreement.
+                                                        </label>
+                                                        <p className="mt-2 font-satoshi text-xs font-light leading-relaxed text-light-supporting">
+                                                            <Link
+                                                                href="/coaching-agreement"
+                                                                target="_blank"
+                                                                rel="noreferrer"
+                                                                className="text-[#1E3A20] underline underline-offset-2"
+                                                            >
+                                                                Read the full
+                                                                Coaching
+                                                                Agreement
+                                                            </Link>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+
                                             <ContactFormHoneypot id="modal-website" />
 
                                             <Turnstile

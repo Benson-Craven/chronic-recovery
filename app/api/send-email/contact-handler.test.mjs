@@ -22,6 +22,7 @@ const VALID_SUBMISSION = {
     email: "jane@example.com",
     phone: "+353 87 123 4567",
     message: "I would like to arrange a consultation.",
+    coachingAgreement: true,
     website: "",
     turnstileToken: "valid-token",
     source: "contact_page",
@@ -126,6 +127,32 @@ test("invalid contact fields remain rejected while Turnstile is off", async () =
         success: false,
         error: "INVALID_SUBMISSION",
     })
+})
+
+test("the coaching agreement must be confirmed before external services are called", async () => {
+    for (const [label, override] of [
+        ["unchecked", { coachingAgreement: false }],
+        ["missing", { coachingAgreement: undefined }],
+    ]) {
+        const fetchCalls = []
+        const response = await handlerWithTurnstileUnset({
+            fetch: async (...args) => {
+                fetchCalls.push(args)
+                return new Response(null, { status: 201 })
+            },
+        })(contactRequest(override))
+
+        assert.equal(response.status, 400, label)
+        assert.deepEqual(
+            await response.json(),
+            {
+                success: false,
+                error: "COACHING_AGREEMENT_REQUIRED",
+            },
+            label,
+        )
+        assert.equal(fetchCalls.length, 0, label)
+    }
 })
 
 test("a valid enquiry without a Turnstile token is rejected as unverified", async () => {
@@ -317,6 +344,12 @@ test("a verified enquiry from each form is delivered once with its source", asyn
             new RegExp("<strong>Source:</strong> " + sourceLabel),
             formSource,
         )
+        assert.match(
+            email.htmlContent,
+            /<strong>Coaching Agreement:<\/strong> Confirmed/,
+            formSource,
+        )
+        assert.match(email.textContent, /Coaching Agreement: Confirmed/)
     }
 })
 

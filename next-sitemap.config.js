@@ -136,6 +136,15 @@ module.exports = {
             }
         }
 
+        if (path === "/coaching-agreement") {
+            return {
+                loc: path,
+                changefreq: "yearly",
+                priority: 0.3,
+                lastmod: "2026-12-02T00:00:00.000Z",
+            }
+        }
+
         // Supporting content
         if (["/info", "/research", "/resources"].includes(path)) {
             return {
